@@ -35,7 +35,7 @@ class KalmanSmoother(BaseSmoother):
         pred = self.kf.predict()
         self.kf.correct(meas)
 
-        return int(pred[0, 0]), int(pred[1, 0])
+        return float(pred[0, 0]), float(pred[1, 0])
 
     def tune(self, gaze_estimator, *, camera_index: int = 0):
         """

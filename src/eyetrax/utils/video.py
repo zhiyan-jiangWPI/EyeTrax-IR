@@ -11,8 +11,12 @@ def open_camera(index: int = 0) -> cv2.VideoCapture:
 
     Compatibility fallback: if camera 0 fails to open, try camera 1.
     """
-    cap = cv2.VideoCapture(index)
+    cap = cv2.VideoCapture(index, cv2.CAP_MSMF)
     if cap.isOpened():
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"NV12"))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, 2560)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1440)
+        cap.set(cv2.CAP_PROP_FPS, 60)
         return cap
 
     cap.release()
