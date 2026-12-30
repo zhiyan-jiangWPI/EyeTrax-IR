@@ -44,7 +44,7 @@ class IRVideoCapture:
                     rgb_source = source
                 if source.source_kind == MediaFrameSourceKind.INFRARED:
                     found_ir = True
-                    rgb_source = source
+                    ir_source = source
 
                 if found_rgb and found_ir:
                     camera_source_group = group
@@ -77,3 +77,8 @@ class IRVideoCapture:
         self._irFrameSource = await self._mediaCapture.create_frame_reader_async(self._irFrameSource)
 
         # Begin reading the frames
+        start_status = await self._irFrameReader.start_async()
+        if start_status == MediaFrameReaderStartStatus.SUCCESS:
+            self.__isOpened = True
+            print()
+            print("Successfully started the IR Frame Reader")
